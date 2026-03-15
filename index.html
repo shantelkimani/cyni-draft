@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CYNI COLLECTION | Official Store</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cyni-pink: #E91E63; /* Pink from your logo */
+            --cyni-brown: #5D4037; /* Brown from the hanger */
+            --bg-cream: #FFFBFC; 
+        }
+
+        body { font-family: 'Montserrat', sans-serif; margin: 0; background: var(--bg-cream); color: #333; line-height: 1.6; }
+
+        /* --- NAVIGATION --- */
+        nav { 
+            position: sticky; top: 0; 
+            background: #fff; padding: 10px 6%; 
+            display: flex; justify-content: space-between; align-items: center; 
+            z-index: 1000; border-bottom: 4px solid var(--cyni-pink);
+        }
+        .logo-img { height: 65px; cursor: pointer; }
+        .nav-links a { margin-left: 20px; text-decoration: none; color: var(--cyni-brown); font-size: 12px; font-weight: 700; text-transform: uppercase; cursor: pointer; }
+
+        /* --- PAGES --- */
+        section { display: none; padding: 40px 6%; animation: fadeIn 0.5s ease; }
+        section.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        /* --- HERO --- */
+        .hero {
+            height: 55vh;
+            background: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.4)), url('1000653400.jpg') center/cover;
+            display: flex; align-items: center; justify-content: center; 
+            color: white; border-radius: 15px; text-align: center;
+        }
+
+        /* --- PRODUCT GRID --- */
+        .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 25px; }
+        .p-card { background: #fff; border-radius: 12px; overflow: hidden; border: 1px solid #eee; transition: 0.3s; cursor: pointer; }
+        .p-card:hover { border-color: var(--cyni-pink); transform: translateY(-5px); }
+        .p-card img { width: 100%; aspect-ratio: 3/4; object-fit: cover; }
+        .p-info { padding: 15px; text-align: center; }
+        .p-name { font-weight: 700; color: var(--cyni-brown); margin-bottom: 8px; }
+
+        /* --- UI ELEMENTS --- */
+        .btn-pink { background: var(--cyni-pink); color: #fff; border: none; padding: 15px 25px; border-radius: 50px; font-weight: 700; cursor: pointer; width: 100%; text-transform: uppercase; }
+        .search-input { width: 100%; padding: 15px; border: 2px solid var(--cyni-pink); border-radius: 30px; margin-bottom: 30px; font-size: 16px; outline: none; }
+
+        /* --- MODAL --- */
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 2000; justify-content: center; align-items: center; }
+        .modal-content { background: #fff; padding: 30px; border-radius: 20px; width: 90%; max-width: 400px; border-top: 8px solid var(--cyni-pink); }
+
+        footer { background: var(--cyni-brown); color: #fff; padding: 40px 6%; text-align: center; margin-top: 50px; }
+        footer a { color: var(--cyni-pink); text-decoration: none; margin: 0 10px; font-weight: 700; }
+    </style>
+</head>
+<body>
+
+<nav>
+    <img src="1000653398.jpg" class="logo-img" onclick="showPage('home')">
+    <div class="nav-links">
+        <a onclick="showPage('home')">Home</a>
+        <a onclick="showPage('gallery')">Gallery</a>
+        <a onclick="showPage('search')">Search</a>
+        <a onclick="showPage('contact')">Inquiry</a>
+    </div>
+</nav>
+
+<section id="home" class="active">
+    <div class="hero">
+        <h1 style="font-family: 'Playfair Display'; font-size: 45px;">CYNI COLLECTION</h1>
+    </div>
+    <div style="margin-top: 30px; background: #fff; padding: 25px; border-radius: 15px; border: 1px dashed var(--cyni-pink);">
+        <h3 style="color: var(--cyni-pink); margin-top: 0;">Quick Size Guide</h3>
+        <p>S (UK 8) | M (UK 10-12) | L (UK 14) | XL (UK 16)</p>
+    </div>
+</section>
+
+<section id="gallery">
+    <h2 style="text-align: center; color: var(--cyni-brown);">Shop All Sets</h2>
+    <div class="product-grid" id="mainGrid"></div>
+</section>
+
+<section id="search">
+    <input type="text" class="search-input" id="searchInp" placeholder="Search by color or style..." onkeyup="doSearch()">
+    <div class="product-grid" id="searchGrid"></div>
+</section>
+
+<section id="contact">
+    <div style="max-width: 500px; margin: auto; text-align: center;">
+        <h2 style="color: var(--cyni-brown);">Contact & Booking</h2>
+        <form onsubmit="event.preventDefault(); alert('Message sent to CYNI!');">
+            <input type="text" placeholder="Name" style="width:100%; padding:12px; margin-bottom:15px; border:1px solid #ddd; border-radius:8px;" required>
+            <textarea placeholder="Your Message" rows="4" style="width:100%; padding:12px; margin-bottom:15px; border:1px solid #ddd; border-radius:8px;" required></textarea>
+            <button type="submit" class="btn-pink">Submit Inquiry</button>
+        </form>
+    </div>
+</section>
+
+<div class="modal" id="orderModal">
+    <div class="modal-content">
+        <span style="float:right; cursor:pointer; font-weight:bold; color: var(--cyni-pink);" onclick="closeModal()">✕</span>
+        <h3 style="color: var(--cyni-brown);">Place Order</h3>
+        <p style="font-size: 12px; color: #666;">We will confirm availability via WhatsApp.</p>
+        <form onsubmit="sendOrder(event)">
+            <input type="text" id="orderItem" readonly style="width:100%; padding:10px; margin-bottom:15px; background:#f9f9f9; border:none; font-weight:700;">
+            <select id="orderSize" style="width:100%; padding:10px; margin-bottom:20px; border:1px solid #ddd;">
+                <option>Small</option><option>Medium</option><option>Large</option><option>Extra Large</option>
+            </select>
+            <button type="submit" class="btn-pink">Order via WhatsApp</button>
+        </form>
+    </div>
+</div>
